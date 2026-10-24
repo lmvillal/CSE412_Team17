@@ -22,7 +22,7 @@ CREATE TABLE Region (
     local_code VARCHAR(20),
     name VARCHAR(255) NOT NULL,
     continent VARCHAR(10),
-    iso_country VARCHAR(10) REFERENCES Country(code),
+    iso_country VARCHAR(10) NOT NULL REFERENCES Country(code) ON DELETE CASCADE,
     keywords TEXT
 );
 
@@ -36,8 +36,8 @@ CREATE TABLE Airport (
     longitude_deg NUMERIC(9,6),
     elevation_ft INT,
     continent VARCHAR(10),
-    iso_country VARCHAR(10) REFERENCES Country(code),
-    iso_region VARCHAR(20) REFERENCES Region(code),
+    iso_country VARCHAR(10) REFERENCES Country(code) ON DELETE CASCADE,
+    iso_region VARCHAR(20) NOT NULL REFERENCES Region(code) ON DELETE CASCADE,
     municipality VARCHAR(255),
     scheduled_service VARCHAR(10),
     gps_code VARCHAR(20),
@@ -49,8 +49,7 @@ CREATE TABLE Airport (
 -- Runway Table
 CREATE TABLE Runway (
     id INT PRIMARY KEY,
-    airport_ref INT REFERENCES Airport(id),
-    airport_ident VARCHAR(20) REFERENCES Airport(ident),
+    airport_ident VARCHAR(20) NOT NULL REFERENCES Airport(ident) ON DELETE CASCADE,
     length_ft INT,
     width_ft INT,
     surface VARCHAR(100),
@@ -58,16 +57,16 @@ CREATE TABLE Runway (
     closed SMALLINT
 );
 
--- FREQUENCY Table
+-- Frequency Table
 CREATE TABLE Frequency (
     id INT PRIMARY KEY,
-    airport_ident VARCHAR(20) REFERENCES Airport(ident),
+    airport_ident VARCHAR(20) NOT NULL REFERENCES Airport(ident) ON DELETE CASCADE,
     type VARCHAR(50),
     description VARCHAR(255),
     frequency_mhz NUMERIC(7,3)
 );
 
--- NAVAID Table
+-- Navaid Table
 CREATE TABLE Navaid (
     id INT PRIMARY KEY,
     ident VARCHAR(20),
@@ -77,8 +76,8 @@ CREATE TABLE Navaid (
     latitude_deg NUMERIC(9,6),
     longitude_deg NUMERIC(9,6),
     elevation_ft INT,
-    iso_country VARCHAR(10) REFERENCES Country(code),
+    iso_country VARCHAR(10) NOT NULL REFERENCES Country(code) ON DELETE CASCADE,
     usage VARCHAR(20),
     power VARCHAR(20),
-    associated_airport VARCHAR(20) REFERENCES Airport(ident)
+    associated_airport VARCHAR(20) REFERENCES Airport(ident) ON DELETE SET NULL
 );

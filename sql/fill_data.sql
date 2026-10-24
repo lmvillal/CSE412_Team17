@@ -52,8 +52,8 @@ CREATE TEMP TABLE stage_runway (
     id INT, airport_ref INT, airport_ident VARCHAR(20), length_ft INT, width_ft INT, surface VARCHAR(100), lighted SMALLINT, closed SMALLINT, le_ident VARCHAR(20), le_latitude_deg NUMERIC(9,6), le_longitude_deg NUMERIC(9,6), le_elevation_ft INT, le_heading_degT NUMERIC(5,1), le_displaced_threshold_ft INT, he_ident VARCHAR(20), he_latitude_deg NUMERIC(9,6), he_longitude_deg NUMERIC(9,6), he_elevation_ft INT, he_heading_degT NUMERIC(5,1), he_displaced_threshold_ft INT
 );
 \copy stage_runway FROM 'datasets/runways.csv' WITH (FORMAT csv, HEADER true, DELIMITER ',');
-INSERT INTO Runway (id, airport_ref, airport_ident, length_ft, width_ft, surface, lighted, closed)
-SELECT id, airport_ref, airport_ident, length_ft, width_ft, surface, lighted, closed FROM stage_runway;
+INSERT INTO Runway (id, airport_ident, length_ft, width_ft, surface, lighted, closed)
+SELECT id, airport_ident, length_ft, width_ft, surface, lighted, closed FROM stage_runway;
 DROP TABLE stage_runway;
 
 
