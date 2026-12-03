@@ -670,7 +670,7 @@ def print_welcome_screen():
     print("This application uses Google Gemini to help query the database.")
     print("Responses are capped to a certain length as to not overflow the LLM's context.")
     print("\nCommands: /help  /reset  /exit")
-    print("Every database tool call will be displayed.")
+    print("Generated SELECT SQL queries will be displayed.")
     print("-" * 81)
 
 # Set up the Gemini client and keep accepting questions through the terminal.
