@@ -2,8 +2,8 @@
 # CSE412 - Database Project Phase 3
 # 12/2/2026
 # Zachary Brymer
-#
-#
+# Luis Villalobos
+# Vadim Nosenko
 
 import json
 import os
